@@ -28,3 +28,18 @@ fi
 
 # Affiche le nombre total de requêtes
 echo "Requêtes : $TOTAL"
+
+# Compte les réponses 404 (le champ 9 de chaque ligne est le code de réponse)
+ERREURS=$(echo "$JOURNAL" | cut -d' ' -f9 | grep -c '^404$')
+# Affiche le nombre d'erreurs 404
+echo "Erreurs 404 : $ERREURS"
+
+# Cherche l'IP la plus active : champ 1, tri, comptage, tri décroissant, première ligne, puis on garde seulement l'IP
+IP=$(echo "$JOURNAL" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | tr -s ' ' | cut -d' ' -f3)
+# Affiche l'IP la plus active
+echo "IP la plus active : $IP"
+
+# Cherche la page la plus demandée : champ 7, même enchaînement de commandes
+PAGE=$(echo "$JOURNAL" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | tr -s ' ' | cut -d' ' -f3)
+# Affiche la page la plus demandée
+echo "Page la plus demandée : $PAGE"
