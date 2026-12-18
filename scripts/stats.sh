@@ -1,8 +1,8 @@
 #!/bin/bash
 # Affiche la fréquentation du site à partir du journal du conteneur Docker
 
-# Nom du conteneur à analyser
-CONTENEUR="site"
+# Nom du conteneur à analyser (premier argument, "site" par défaut)
+CONTENEUR="${1:-site}"
 
 # Vérifie que le conteneur existe (docker inspect échoue sinon)
 if ! docker inspect "$CONTENEUR" > /dev/null 2>&1; then
